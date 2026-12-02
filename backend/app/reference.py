@@ -7,6 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.errors import ConfigurationError
+from app.schemas.analysis import PossibleCause, ReferenceSource
 
 DATA_FILE = Path(__file__).parent / "reference_data" / "indicators.json"
 
@@ -20,6 +21,8 @@ class IndicatorReference(BaseModel):
     severity: Literal["high", "medium", "low", "informational"]
     recommended_action: str = Field(min_length=10)
     source_note: str = Field(min_length=10)
+    possible_causes: list[PossibleCause] = Field(default_factory=list)
+    sources: list[ReferenceSource] = Field(default_factory=list)
 
 
 @lru_cache(maxsize=1)

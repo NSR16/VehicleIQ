@@ -57,6 +57,11 @@ class DiagnosisApiTests(unittest.TestCase):
                 self.assertEqual(response.status_code, 200)
                 body = response.json()
                 self.assertEqual(body["indicator"]["meaning"], load_catalogue()["oil_pressure"].meaning)
+                self.assertEqual(body["indicator"]["possible_causes"], [])
+                self.assertEqual(
+                    body["indicator"]["sources"],
+                    [source.model_dump(mode="json") for source in load_catalogue()["oil_pressure"].sources],
+                )
                 self.assertEqual(body["metadata"]["strategy"], strategy)
                 self.assertTrue(body["metadata"]["few_shot_examples_used"])
                 self.assertEqual(body["metadata"]["few_shot_example_count"], 4)
@@ -66,6 +71,19 @@ class DiagnosisApiTests(unittest.TestCase):
                     "volvo_brake_system_warning", "volvo_abs_warning",
                 ])
                 self.assertEqual(len(fake.calls), 2)
+
+    def test_possible_causes_are_returned_with_their_sources_from_catalogue(self):
+        assessment = json.dumps({"image_status": "suitable", "reason": "clear dashboard"})
+        identify = json.dumps({"status": "identified", "label_id": "malfunction_indicator", "confidence": "high", "visible_colour": "amber", "state": "steady", "visual_evidence": "engine-shaped symbol"})
+        response, fake = self.post([assessment, identify], strategy="ordinary")
+
+        self.assertEqual(response.status_code, 200)
+        causes = response.json()["indicator"]["possible_causes"]
+        expected = [cause.model_dump(mode="json") for cause in load_catalogue()["malfunction_indicator"].possible_causes]
+        self.assertEqual(causes, expected)
+        self.assertEqual(len(causes), 2)
+        self.assertTrue(all(cause["source_url"].startswith("https://") for cause in causes))
+        self.assertEqual(len(fake.calls), 2)
 
     def test_contextual_natural_language_questions_are_accepted_and_passed_to_prompt(self):
         assessment = json.dumps({"image_status": "suitable", "reason": "clear dashboard"})

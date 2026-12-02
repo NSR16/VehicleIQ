@@ -173,6 +173,16 @@ h1 { margin-bottom: 11px; color: #edf0f3; font-size: clamp(30px, 4vw, 42px); lin
 .result-detail span { color: #9da5ac; font-size: 13px; }
 .result-detail strong { color: #dce1e5; font-size: 15px; font-weight: 500; line-height: 1.55; overflow-wrap: anywhere; }
 .full-detail { grid-column: 1 / -1; }
+.possible-causes p { margin: 0 0 8px; color: #aeb6bd; font-size: 13px; line-height: 1.5; }
+.possible-causes ul { margin: 0; padding-left: 20px; display: grid; gap: 9px; color: #dce1e5; }
+.possible-causes li { padding-left: 2px; line-height: 1.5; }
+.possible-causes a { display: block; color: #b9cddd; font-size: 12px; overflow-wrap: anywhere; }
+.possible-causes a:hover { color: #e3edf5; }
+.reference-sources { margin: 0; padding-left: 20px; display: grid; gap: 8px; color: #dce1e5; }
+.reference-sources li { padding-left: 2px; line-height: 1.5; }
+.reference-sources a { color: #b9cddd; overflow-wrap: anywhere; }
+.reference-sources a:hover { color: #e3edf5; }
+.source-type { display: block; color: #9da5ac; font-size: 12px; }
 .severity-badge { width: fit-content; padding: 4px 8px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #57616a; border-radius: 999px; background: #2a3035; color: #c9d0d5; font-size: 10px !important; font-weight: 600 !important; text-transform: capitalize; }
 .severity-high { border-color: #854b45; background: #382624; color: #f09287 !important; }
 .severity-medium { border-color: #79643a; background: #332d20; color: #e6c26e !important; }

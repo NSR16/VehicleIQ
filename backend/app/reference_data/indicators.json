@@ -6,7 +6,14 @@
     "meaning": "The rear cargo door or trunk may not be fully closed.",
     "severity": "low",
     "recommended_action": "When safe, check that the rear cargo door or trunk is fully closed and latched; consult the vehicle owner's manual if the warning persists.",
-    "source_note": "Provisional research entry based on vehicle-icon dataset record 249038ec80c400a0 (manufacturer field: Mopar). The record-to-manual, model, and year mapping is unavailable. Severity is a coarse VehicleIQ grouping, not a manufacturer rating; verify against the applicable owner's manual before treating this as vehicle-specific guidance."
+    "source_note": "Provisional research entry based on vehicle-icon dataset record 249038ec80c400a0 (manufacturer field: Mopar). The record-to-manual, model, and year mapping is unavailable. Severity is a coarse VehicleIQ grouping, not a manufacturer rating; verify against the applicable owner's manual before treating this as vehicle-specific guidance.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 249038ec80c400a0",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
   },
   {
     "label_id": "hood_open",
@@ -15,7 +22,14 @@
     "meaning": "The hood may not be fully closed.",
     "severity": "low",
     "recommended_action": "When safe, check that the hood is fully closed and latched before driving; consult the vehicle owner's manual if the warning persists.",
-    "source_note": "Provisional research entry based on vehicle-icon dataset record 8412b8cc80c400a0 (manufacturer field: Mopar). The record-to-manual, model, and year mapping is unavailable. Severity is a coarse VehicleIQ grouping, not a manufacturer rating; verify against the applicable owner's manual before treating this as vehicle-specific guidance."
+    "source_note": "Provisional research entry based on vehicle-icon dataset record 8412b8cc80c400a0 (manufacturer field: Mopar). The record-to-manual, model, and year mapping is unavailable. Severity is a coarse VehicleIQ grouping, not a manufacturer rating; verify against the applicable owner's manual before treating this as vehicle-specific guidance.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 8412b8cc80c400a0",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
   },
   {
     "label_id": "oil_pressure",
@@ -23,26 +37,47 @@
     "category": "warning",
     "meaning": "The oil pressure is below the expected operating level; this does not identify the underlying cause.",
     "severity": "high",
-    "recommended_action": "Safely stop as soon as possible and switch off the engine; consult the owner's manual and seek qualified assistance.",
-    "source_note": "Toyota official warning light reference (low engine oil pressure meaning; consult vehicle manual for model-specific action): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2024 Toyota Highlander, the owner's manual says to stop the vehicle in a safe place immediately and contact a Toyota dealer. This is model-specific guidance; for other vehicles, follow the applicable owner's manual.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, warning lights and actions (low engine oil pressure warning: stop safely immediately and contact a dealer): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. This action is specific to that manual and is not presented as universal advice. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "brake_system",
     "display_name": "Brake system warning",
     "category": "warning",
-    "meaning": "Indicates a brake-system warning; exact meaning depends on the vehicle and accompanying messages.",
+    "meaning": "A brake warning can represent different conditions. In the 2024 Toyota Highlander manual, the red brake warning can indicate low brake fluid or a brake-system malfunction; the yellow warning indicates an electric parking brake malfunction. Other vehicles may use different colors or meanings, so interpret the symbol using the applicable owner's manual.",
     "severity": "high",
-    "recommended_action": "Follow the vehicle owner's manual. If braking feels abnormal or the warning remains on, stop safely and seek professional assistance.",
-    "source_note": "Toyota 2024 Highlander Owner's Manual, warning lights and actions (red brake warning includes stop safely and contact dealer; other variants depend on the message): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404 Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2024 Toyota Highlander, the manual says to stop safely and contact a dealer for the red brake warning; for the yellow electric parking brake warning, it says to have the vehicle inspected immediately. These actions are specific to that model. For another vehicle, follow its owner's manual and warning messages.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, warning lights and actions (red brake warning: low brake fluid or brake-system malfunction; stop safely and contact dealer; yellow electric parking brake warning: malfunction, inspect immediately): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. Toyota-specific states and actions are not generalized to other vehicles. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "coolant_temperature",
     "display_name": "High coolant temperature",
     "category": "warning",
-    "meaning": "The engine coolant temperature is higher than the normal range.",
+    "meaning": "The high coolant temperature warning indicates that engine coolant temperature has risen above the normal range. In Toyota's warning-light guidance, it is treated as an overheating warning; consult the vehicle-specific manual for the exact conditions and response.",
     "severity": "high",
-    "recommended_action": "Safely stop and switch off the vehicle as directed by its owner's manual; seek assistance if the warning persists.",
-    "source_note": "Toyota official warning light reference (high coolant temperature meaning and stop guidance): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2024 Toyota Highlander, the owner's manual says to stop the vehicle in a safe place immediately. This is model-specific guidance; for another vehicle, follow its owner's manual for the warning and next steps.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, warning lights and actions (high engine coolant temperature warning: stop safely immediately): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. Toyota-specific action is not generalized to other vehicles. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "battery_charging",
@@ -50,53 +85,134 @@
     "category": "warning",
     "meaning": "The vehicle's charging system requires attention; the symbol alone does not establish the failed component.",
     "severity": "high",
-    "recommended_action": "Follow the owner's manual and arrange prompt professional inspection; avoid relying on continued driving if the warning persists.",
-    "source_note": "Toyota official warning light reference (charging system warning meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2024 Toyota Highlander, the owner's manual says to stop in a safe place and contact a Toyota dealer for a charging-system warning. This instruction is model-specific; follow the applicable owner's manual for another vehicle.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, charging-system warning action (stop safely and contact a dealer): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. The instruction is model-specific and is not generalized to other vehicles. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "abs",
     "display_name": "Anti-lock braking system (ABS) warning",
     "category": "warning",
-    "meaning": "Indicates an ABS system warning; conventional braking behavior and implications vary by vehicle.",
+    "meaning": "In the 2024 Toyota Highlander manual, this warning covers a malfunction in the ABS or brake assist system. Other vehicles may define the warning differently; consult the applicable owner's manual.",
     "severity": "medium",
-    "recommended_action": "Consult the owner's manual and have the system inspected promptly; drive cautiously and stop if braking is abnormal.",
-    "source_note": "Toyota official warning light reference (ABS warning meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2024 Toyota Highlander, have the vehicle inspected by a Toyota dealer if this warning appears. This is model-specific; follow the applicable owner's manual for another vehicle.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, warning lights and actions (ABS warning includes ABS or brake assist malfunction and dealer inspection): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. Toyota-specific systems and action are not generalized to other vehicles. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "tire_pressure",
     "display_name": "Low tire pressure (TPMS)",
     "category": "warning",
-    "meaning": "The tire pressure monitoring system indicates low pressure or a system condition; check the manual for the specific signal.",
+    "meaning": "A tire pressure warning may indicate low tire pressure or a TPMS malfunction. In the 2019 Toyota RAV4 manual, a warning that blinks for about one minute and then stays on indicates a TPMS malfunction rather than the ordinary low-pressure state. Signal behavior varies by vehicle; consult its manual.",
     "severity": "medium",
-    "recommended_action": "Check all tire pressures when safe and adjust to the vehicle placard/manual specification; inspect for damage.",
-    "source_note": "Toyota official warning light reference (low tire pressure/system warning meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2019 Toyota RAV4, the manual directs the driver to adjust tire pressure to the specified level for a low-pressure warning and have the vehicle inspected if the TPMS malfunction pattern occurs. These steps are specific to that model; for another vehicle, use its prescribed pressure and owner's manual instructions.",
+    "source_note": "2019 Toyota RAV4 Owner's Manual, warning lights and actions (low tire pressure, TPMS malfunction pattern, pressure adjustment and inspection): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2019/om0r009u/ch08se020404. The blink-then-steady distinction and actions are Toyota/model-specific, not universal. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "possible_causes": [
+      {
+        "description": "The 2019 Toyota RAV4 manual lists a flat tire as a possible reason for low tire pressure.",
+        "source_title": "2019 Toyota RAV4 Owner's Manual — Warning lights and actions",
+        "source_url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2019/om0r009u/ch08se020404"
+      },
+      {
+        "description": "The 2019 Toyota RAV4 manual notes that tire pressure can decrease naturally over time.",
+        "source_title": "2019 Toyota RAV4 Owner's Manual — Warning lights and actions",
+        "source_url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2019/om0r009u/ch08se020404"
+      }
+    ],
+    "sources": [
+      {
+        "title": "2019 Toyota RAV4 Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2019/om0r009u/ch08se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "malfunction_indicator",
     "display_name": "Malfunction indicator lamp (check engine)",
     "category": "warning",
-    "meaning": "Indicates a detected engine/emissions system condition; it does not identify a specific fault.",
+    "meaning": "Indicates a malfunction in one or more monitored systems. Depending on the vehicle, these can include engine control, electronic throttle control, or emission control. The lamp alone does not identify the failed part or cause.",
     "severity": "medium",
-    "recommended_action": "Consult the owner's manual and arrange diagnosis. Follow the manual's urgent instructions if the lamp flashes or other symptoms occur.",
-    "source_note": "Toyota 2021 RAV4 Owner's Manual, Warning lights and indicators (malfunction indicator lamp): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2021/om0r028u/ch02se010401 Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "Follow your vehicle's owner's manual and arrange a diagnostic inspection. Where supported by the vehicle, an OBD scan can retrieve trouble codes to help guide that diagnosis. Follow the manual's urgent instructions if the lamp flashes or other symptoms occur.",
+    "source_note": "Toyota 2021 RAV4 Owner's Manual, malfunction indicator lamp and systems it may indicate: https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2021/om0r028u/ch02se010401. EPA OBD guidance describes retrieving diagnostic trouble codes with a scan tool: https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT. Toyota's examples are vehicle-specific and may not apply to another make or model. Severity is VehicleIQ's coarse grouping, not an OEM rating; the applicable owner's manual takes precedence.",
+    "possible_causes": [
+      {
+        "description": "An empty fuel tank is listed as an initial check when this lamp comes on while driving in this manual.",
+        "source_title": "2021 Toyota Highlander Hybrid Owner's Manual — If a warning light turns on or a warning buzzer sounds",
+        "source_url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander-hv/2021/om0e143u/ch07se020403"
+      },
+      {
+        "description": "A loose fuel tank cap is listed as an initial check when this lamp comes on while driving in this manual.",
+        "source_title": "2021 Toyota Highlander Hybrid Owner's Manual — If a warning light turns on or a warning buzzer sounds",
+        "source_url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander-hv/2021/om0e143u/ch07se020403"
+      }
+    ],
+    "sources": [
+      {
+        "title": "2021 Toyota RAV4 Owner's Manual - Warning lights and indicators",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2021/om0r028u/ch02se010401",
+        "source_type": "manufacturer_manual"
+      },
+      {
+        "title": "EPA OBD guidance",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1002KRN.TXT",
+        "source_type": "authoritative_documentation"
+      },
+      {
+        "title": "2021 Toyota Highlander Hybrid Owner's Manual — If a warning light turns on or a warning buzzer sounds",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander-hv/2021/om0e143u/ch07se020403",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "airbag_srs",
     "display_name": "SRS airbag warning",
     "category": "warning",
-    "meaning": "Indicates a supplemental restraint system warning that may affect airbag or restraint operation.",
+    "meaning": "An SRS warning relates to the supplemental restraint system. In the 2024 Toyota Highlander manual, the warning may indicate a malfunction in the airbag system, front passenger occupant classification system, or seat belt pretensioner system. The systems covered vary by vehicle.",
     "severity": "high",
-    "recommended_action": "Consult the owner's manual and arrange prompt inspection by a qualified technician.",
-    "source_note": "Toyota official warning light reference (SRS warning meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2024 Toyota Highlander, the manual says to have the vehicle inspected by a Toyota dealer immediately. For another vehicle, follow its owner's manual for the SRS warning and arrange the inspection it specifies.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, warning lights and actions (SRS warning systems and immediate dealer inspection): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. The listed systems and action are Toyota/model-specific and are not generalized to other vehicles. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "seat_belt",
     "display_name": "Seat belt reminder",
     "category": "warning",
-    "meaning": "A seat belt reminder is active for a seat; exact behavior varies by vehicle.",
+    "meaning": "A seat belt reminder is active for a seat; exact behavior varies by vehicle. In the 2024 Toyota Highlander, an object such as luggage on the front passenger seat can also trigger that seat's warning.",
     "severity": "low",
-    "recommended_action": "Ensure occupants are properly wearing seat belts and check the owner's manual if the reminder persists when seats are unoccupied.",
-    "source_note": "Toyota official warning light reference (seatbelt reminder meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "Ensure occupants are properly wearing seat belts. For the 2024 Toyota Highlander, check for luggage or other objects on an unoccupied front passenger seat if its reminder sounds; follow the applicable manual for other vehicles.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, seat belt warning and front passenger seat reminder behavior: https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. The object-on-seat behavior is Toyota/model-specific. Toyota warning-light reference: https://www.toyota.com/owners/warning-lights. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      },
+      {
+        "title": "Toyota Warning Lights reference",
+        "url": "https://www.toyota.com/owners/warning-lights",
+        "source_type": "authoritative_documentation"
+      }
+    ]
   },
   {
     "label_id": "low_fuel",
@@ -105,7 +221,14 @@
     "meaning": "Fuel level is low according to the vehicle's fuel-level system.",
     "severity": "low",
     "recommended_action": "Refuel at a convenient safe opportunity; refer to the owner's manual for vehicle-specific range information.",
-    "source_note": "Toyota official warning light reference (low fuel meaning and refuel action): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "source_note": "Toyota official warning light reference (low fuel meaning and refuel action): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence.",
+    "sources": [
+      {
+        "title": "Toyota Warning Lights reference",
+        "url": "https://www.toyota.com/owners/warning-lights",
+        "source_type": "authoritative_documentation"
+      }
+    ]
   },
   {
     "label_id": "turn_signal",
@@ -113,8 +236,15 @@
     "category": "status",
     "meaning": "Indicates that a turn signal or hazard signal is operating.",
     "severity": "informational",
-    "recommended_action": "No action is normally needed; if it flashes unusually quickly or stays lit, consult the owner's manual and check the signal lamps.",
-    "source_note": "Toyota official warning light reference (turn signal indicator meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "No action is normally needed while a turn signal is intentionally operating. If the indicator does not match the selected signal, consult the vehicle owner's manual.",
+    "source_note": "Toyota official warning light reference (turn signal indicator meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence.",
+    "sources": [
+      {
+        "title": "Toyota Warning Lights reference",
+        "url": "https://www.toyota.com/owners/warning-lights",
+        "source_type": "authoritative_documentation"
+      }
+    ]
   },
   {
     "label_id": "high_beam",
@@ -122,17 +252,31 @@
     "category": "status",
     "meaning": "Indicates that the high beam headlights are switched on.",
     "severity": "informational",
-    "recommended_action": "Use high beams only when appropriate and switch to low beams when required by traffic and conditions.",
-    "source_note": "Toyota 2021 RAV4 Owner's Manual, Warning lights and indicators (headlight high beam indicator): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2021/om0r028u/ch02se010401 Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "This status indicator means the high-beam headlights are on. Consult the vehicle owner's manual for the controls and operating guidance.",
+    "source_note": "Toyota 2021 RAV4 Owner's Manual, Warning lights and indicators (headlight high beam indicator): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2021/om0r028u/ch02se010401 Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence.",
+    "sources": [
+      {
+        "title": "2021 Toyota RAV4 Owner's Manual - Warning lights and indicators",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/rav4/2021/om0r028u/ch02se010401",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "parking_brake",
     "display_name": "Parking brake indicator",
     "category": "status",
-    "meaning": "Indicates that the parking brake is applied or a related brake status is active, depending on vehicle design.",
+    "meaning": "The parking brake indicator can signal different states. In the 2024 Toyota Highlander manual, a flashing indicator can mean the parking brake is not fully engaged or released; the yellow electric parking brake warning indicates a system malfunction. Other vehicles may use different signals and meanings.",
     "severity": "low",
-    "recommended_action": "Release the parking brake before driving; if the indicator remains on, consult the owner's manual.",
-    "source_note": "Toyota 2024 Highlander Owner's Manual, warning lights and actions (parking brake indicator): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404 Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "For the 2024 Toyota Highlander, if the parking brake indicator flashes, the manual says to operate the parking brake switch again; if the yellow electric parking brake warning is shown, it directs immediate vehicle inspection. These instructions are model-specific. For another vehicle, follow its owner's manual and indicator state.",
+    "source_note": "2024 Toyota Highlander Owner's Manual, warning lights and actions (flashing parking brake indicator may mean not fully engaged/released; operate switch again; yellow electric parking brake malfunction requires immediate inspection): https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404. Toyota-specific states and actions are not generalized to other vehicles. Severity is VehicleIQ's coarse grouping, not a Toyota rating.",
+    "sources": [
+      {
+        "title": "2024 Toyota Highlander Owner's Manual - Warning lights and actions",
+        "url": "https://www.toyota.com/owners/warranty-owners-manuals/digital/article/highlander/2024/om0e194u/ch07se020404",
+        "source_type": "manufacturer_manual"
+      }
+    ]
   },
   {
     "label_id": "cruise_control",
@@ -141,7 +285,14 @@
     "meaning": "Indicates that cruise control is enabled or active; exact state depends on the vehicle display.",
     "severity": "informational",
     "recommended_action": "No action is normally needed; use the owner's manual for the vehicle's control and cancellation behavior.",
-    "source_note": "Toyota official warning light reference (cruise control indicator meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "source_note": "Toyota official warning light reference (cruise control indicator meaning): https://www.toyota.com/owners/warning-lights Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence.",
+    "sources": [
+      {
+        "title": "Toyota Warning Lights reference",
+        "url": "https://www.toyota.com/owners/warning-lights",
+        "source_type": "authoritative_documentation"
+      }
+    ]
   },
   {
     "label_id": "low_coolant_temp",
@@ -149,7 +300,206 @@
     "category": "informational",
     "meaning": "Indicates that engine coolant is below its normal operating temperature on vehicles equipped with this indicator.",
     "severity": "informational",
-    "recommended_action": "No action is normally needed; follow the owner's manual and avoid high engine load until warmed if it advises so.",
-    "source_note": "Toyota Owner's Manual, instrument-panel indicator list (blue low coolant temperature indicator): https://assets.sia.toyota.com/publications/en/om-s/OM47419U/pdf/OM47419U.pdf Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence."
+    "recommended_action": "No action is normally needed for this informational indicator; it shows coolant below normal operating temperature. Consult the applicable owner's manual for vehicle-specific guidance.",
+    "source_note": "Toyota Owner's Manual, instrument-panel indicator list (blue low coolant temperature indicator): https://assets.sia.toyota.com/publications/en/om-s/OM47419U/pdf/OM47419U.pdf Severity is VehicleIQ's coarse grouping, not a Toyota rating; action text is general and the vehicle-specific owner's manual takes precedence.",
+    "sources": [
+      {
+        "title": "Toyota Owner's Manual - Instrument-panel indicators",
+        "url": "https://assets.sia.toyota.com/publications/en/om-s/OM47419U/pdf/OM47419U.pdf",
+        "source_type": "manufacturer_manual"
+      }
+    ]
+  },
+  {
+    "label_id": "power_steering_fault",
+    "display_name": "Power steering failure warning",
+    "category": "warning",
+    "meaning": "The vehicle's power steering system is unavailable due to a system fault.",
+    "severity": "high",
+    "recommended_action": "Stop driving as soon as it is safe to do so.",
+    "source_note": "Original dataset groundtruth record 30cc86b28eaad070 (manufacturer: Volvo). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 30cc86b28eaad070",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "automatic_transmission_fault",
+    "display_name": "Automatic transmission warning",
+    "category": "warning",
+    "meaning": "The warning indicates a fault with the vehicle's automatic transmission. The cited Mazda source warns that continued driving may damage the transmission.",
+    "severity": "high",
+    "recommended_action": "Do not drive with this warning illuminated. Contact an Authorized Mazda Dealer and have the vehicle inspected as soon as possible.",
+    "source_note": "Original dataset groundtruth record 314a4cc4e4a4b44b (manufacturer: Mazda); its source description states that continued driving may damage the transmission and directs the driver not to drive and to contact an Authorized Mazda Dealer. Model/year manual mapping is unavailable. Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 314a4cc4e4a4b44b",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "engine_immobilizer_fault",
+    "display_name": "Security or immobilizer warning",
+    "category": "warning",
+    "meaning": "The cited Mazda record describes a Security Indicator, not a confirmed component diagnosis. It warns that if the indicator lights or flashes while driving, stopping the hybrid system may leave the vehicle unable to restart.",
+    "severity": "medium",
+    "recommended_action": "If the light turns on or flashes while driving, leave the hybrid system operating and have the vehicle inspected by an Authorized Mazda Dealer.",
+    "source_note": "Original dataset groundtruth record 1d685b9295859519 (manufacturer: Mazda); its description concerns the Security Indicator and states that the hybrid system should be left operating if the indicator lights or flashes while driving because the vehicle may not restart if stopped. Exact model/year manual mapping is unavailable. Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 1d685b9295859519",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "electrical_system_fault",
+    "display_name": "Electrical system fault warning",
+    "category": "warning",
+    "meaning": "The warning indicates a fault in the vehicle's electrical system.",
+    "severity": "medium",
+    "recommended_action": "Read the message in the instrument panel and contact a workshop; Volvo recommends an authorized Volvo workshop.",
+    "source_note": "Original dataset groundtruth record 224dcc8c8ea2c401 (manufacturer: Volvo). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 224dcc8c8ea2c401",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "driveline_reduced_performance",
+    "display_name": "Driveline output restriction warning",
+    "category": "warning",
+    "meaning": "This Mazda Output Restriction Warning can limit motor output and vehicle speed, including preventing speed from increasing. The source lists low high-voltage battery level as an associated condition; it does not establish a general root cause.",
+    "severity": "high",
+    "recommended_action": "Check the surroundings and park in a safe place until the warning turns off if necessary. If the vehicle cannot be driven safely, stop in a safe place.",
+    "source_note": "Original dataset groundtruth record 0519b186c66c0231 (manufacturer: Mazda). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 0519b186c66c0231",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "low_battery_voltage",
+    "display_name": "Low battery voltage warning",
+    "category": "warning",
+    "meaning": "The warning indicates that the vehicle's battery has low voltage.",
+    "severity": "medium",
+    "recommended_action": "Charge the battery as soon as possible.",
+    "source_note": "Original dataset groundtruth record 104cccbeccae8200 (manufacturer: Volvo). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 104cccbeccae8200",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "engine_emissions_fault",
+    "display_name": "Emissions control system fault",
+    "category": "warning",
+    "meaning": "The warning indicates an emissions-related fault has been detected with the vehicle's engine.",
+    "severity": "medium",
+    "recommended_action": "Have the vehicle checked by a workshop; Volvo recommends an authorized Volvo workshop.",
+    "source_note": "Original dataset groundtruth record 0c73e00e31c66491 (manufacturer: Volvo). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 0c73e00e31c66491",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "vehicle_power_system_fault",
+    "display_name": "Vehicle power system failure warning",
+    "category": "warning",
+    "meaning": "The warning indicates a fault in the vehicle's power system.",
+    "severity": "high",
+    "recommended_action": "Take immediate action and contact an authorized Volvo workshop.",
+    "source_note": "Original dataset groundtruth record 004218facacc44a2 (manufacturer: Volvo). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 004218facacc44a2",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "hybrid_system_fault",
+    "display_name": "Hybrid system warning",
+    "category": "warning",
+    "meaning": "The warning indicates a short circuit or other fault with the vehicle's hybrid system.",
+    "severity": "high",
+    "recommended_action": "Have the vehicle inspected by an Authorized Mazda Dealer. Do not open the hood; the source warns of electric shock risk in the engine compartment.",
+    "source_note": "Original dataset groundtruth record 051131d492540101 (manufacturer: Mazda). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 051131d492540101",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "high_voltage_battery_low",
+    "display_name": "Low high-voltage battery charge warning",
+    "category": "warning",
+    "meaning": "The warning indicates that the vehicle's high-voltage battery has a low charge. The cited Mazda record says the indicator may illuminate or flash with a warning sound.",
+    "severity": "medium",
+    "recommended_action": "Charge the battery as soon as possible.",
+    "source_note": "Original dataset groundtruth record 4bd89c8a26deca60 (manufacturer: Mazda). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 4bd89c8a26deca60",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "stability_control_fault",
+    "display_name": "Stability or traction control system fault",
+    "category": "warning",
+    "meaning": "When on steadily, the icon indicates a fault in the vehicle's traction control system or hill launch assist system.",
+    "severity": "medium",
+    "recommended_action": "Have the vehicle inspected by an Authorized Mazda Dealer if the light fails to turn on at startup, remains on, or turns on while driving.",
+    "source_note": "Original dataset groundtruth record 33694d496d6c4949 (manufacturer: Mazda). Severity is a coarse VehicleIQ grouping based on the source's stated urgency, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 33694d496d6c4949",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
+  },
+  {
+    "label_id": "four_wheel_drive_fault",
+    "display_name": "Four-wheel drive system service warning",
+    "category": "warning",
+    "meaning": "The warning indicates a problem with the vehicle's four-wheel drive system.",
+    "severity": "medium",
+    "recommended_action": "Have the four-wheel drive system serviced as indicated by the warning; follow the vehicle-specific owner's manual.",
+    "source_note": "Original dataset groundtruth record 0831e8cad4d47502 (manufacturer: Mopar), whose source context names this a Service 4WD Warning Light. Severity is a coarse VehicleIQ grouping, not an OEM rating.",
+    "sources": [
+      {
+        "title": "Original dataset ground-truth record 0831e8cad4d47502",
+        "url": null,
+        "source_type": "dataset_ground_truth"
+      }
+    ]
   }
 ]

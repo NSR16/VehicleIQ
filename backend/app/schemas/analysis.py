@@ -3,7 +3,7 @@
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import AnyHttpUrl, BaseModel, ConfigDict, Field, model_validator
 
 
 class VehicleContext(BaseModel):
@@ -65,6 +65,22 @@ class ClarificationQuestion(BaseModel):
     optional: bool = True
 
 
+class PossibleCause(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    description: str = Field(min_length=10, max_length=400)
+    source_title: str = Field(min_length=3, max_length=200)
+    source_url: AnyHttpUrl
+
+
+class ReferenceSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=3, max_length=240)
+    url: AnyHttpUrl | None = None
+    source_type: Literal["manufacturer_manual", "authoritative_documentation", "dataset_ground_truth"]
+
+
 class IndicatorResult(BaseModel):
     label_id: str
     display_name: str
@@ -75,6 +91,8 @@ class IndicatorResult(BaseModel):
     meaning: str
     severity: str
     recommended_action: str
+    possible_causes: list[PossibleCause] = Field(default_factory=list)
+    sources: list[ReferenceSource] = Field(default_factory=list)
 
 
 class DiagnosisMetadata(BaseModel):

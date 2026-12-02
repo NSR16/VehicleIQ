@@ -264,5 +264,17 @@ async def diagnose(
     ref = catalogue[ident.label_id]
     if ident.confidence not in {"low", "medium", "high"} or ident.state not in {"steady", "flashing", "unknown"} or not ident.visual_evidence.strip():
         raise HTTPException(status_code=502, detail="Indicator identification returned invalid structured data.")
-    result = IndicatorResult(label_id=ref.label_id, display_name=ref.display_name, confidence=ident.confidence, visible_colour=ident.visible_colour, state=ident.state, visual_evidence=ident.visual_evidence, meaning=ref.meaning, severity=ref.severity, recommended_action=ref.recommended_action)
+    result = IndicatorResult(
+        label_id=ref.label_id,
+        display_name=ref.display_name,
+        confidence=ident.confidence,
+        visible_colour=ident.visible_colour,
+        state=ident.state,
+        visual_evidence=ident.visual_evidence,
+        meaning=ref.meaning,
+        severity=ref.severity,
+        recommended_action=ref.recommended_action,
+        possible_causes=ref.possible_causes,
+        sources=ref.sources,
+    )
     return DiagnosisResponse(status=DiagnosisStatus.ok, image_status=ImageStatus.suitable, indicator=result, message="Indicator matched to the local reference catalogue. Confirm vehicle-specific guidance in the owner's manual.", metadata=metadata)

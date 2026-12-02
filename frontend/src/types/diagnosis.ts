@@ -41,6 +41,20 @@ export interface IndicatorResult {
   meaning: string
   severity: string
   recommended_action: string
+  possible_causes?: PossibleCause[]
+  sources?: ReferenceSource[]
+}
+
+export interface PossibleCause {
+  description: string
+  source_title: string
+  source_url: string
+}
+
+export interface ReferenceSource {
+  title: string
+  url: string | null
+  source_type: 'manufacturer_manual' | 'authoritative_documentation' | 'dataset_ground_truth'
 }
 
 export interface DiagnosisMetadata {

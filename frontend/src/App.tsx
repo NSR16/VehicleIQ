@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { diagnose, DiagnosisApiError } from './api/diagnose'
-import type { ClarificationQuestion, DiagnosisRequest, DiagnosisResponse, DiagnosisStrategy } from './types/diagnosis'
+import type { ClarificationQuestion, DiagnosisRequest, DiagnosisResponse, DiagnosisStrategy, ReferenceSource } from './types/diagnosis'
 import './App.css'
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -262,7 +262,7 @@ function App() {
   )
 }
 
-function DiagnosisResult({ response }: { response: DiagnosisResponse }) {
+export function DiagnosisResult({ response }: { response: DiagnosisResponse }) {
   const indicator = response.indicator
   const severityClass = indicator ? `result-severity-${indicator.severity}` : 'result-no-indicator'
   const headings = {
@@ -282,11 +282,19 @@ function DiagnosisResult({ response }: { response: DiagnosisResponse }) {
         <div className="result-detail"><span>Indicator state</span><strong>{indicator.state}{indicator.visible_colour ? ` · ${indicator.visible_colour}` : ''}</strong></div>
         <div className="result-detail full-detail"><span>Visual evidence</span><strong>{indicator.visual_evidence}</strong></div>
         <div className="result-detail full-detail"><span>Meaning</span><strong>{indicator.meaning}</strong></div>
+        {!!indicator.possible_causes?.length && <div className="result-detail full-detail"><span>Possible underlying causes</span><div className="possible-causes"><p>These are possibilities documented for specific vehicles, not confirmed causes for this vehicle. Check your owner's manual for applicability.</p><ul>{indicator.possible_causes.map((cause) => <li key={`${cause.source_url}-${cause.description}`}><span>{cause.description}</span><a href={cause.source_url} target="_blank" rel="noreferrer">Source: {cause.source_title}</a></li>)}</ul></div></div>}
         <div className="result-detail full-detail"><span>Recommended action</span><strong>{indicator.recommended_action}</strong></div>
+        {!!indicator.sources?.length && <div className="result-detail full-detail"><span>Reference information</span><ul className="reference-sources">{indicator.sources.map((source) => <li key={`${source.source_type}-${source.title}-${source.url ?? ''}`}><span className="source-type">{sourceTypeLabel(source.source_type)}</span>{source.url ? <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a> : <span>{source.title}</span>}</li>)}</ul></div>}
       </div>}
       <p className="safety-disclaimer">{response.safety_disclaimer}</p>
     </section>
   )
+}
+
+function sourceTypeLabel(sourceType: ReferenceSource['source_type']): string {
+  if (sourceType === 'manufacturer_manual') return 'Manufacturer manual'
+  if (sourceType === 'authoritative_documentation') return 'Authoritative documentation'
+  return 'Original dataset ground truth'
 }
 
 function severityIcon(severity: string): string {
